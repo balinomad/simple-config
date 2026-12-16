@@ -9,6 +9,9 @@ on:
       - "**.php"
       - composer.*
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: ${{ matrix.os }} PHP ${{ matrix.php }} - ${{ matrix.stability }} Tests
@@ -67,6 +70,10 @@ jobs:
     name: Coveralls Finished
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
     steps:
       - name: Notify Coveralls that all jobs are done
         uses: coverallsapp/github-action@v2
